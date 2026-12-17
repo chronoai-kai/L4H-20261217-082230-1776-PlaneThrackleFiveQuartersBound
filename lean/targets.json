@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "77138020a869e299d434004a734af810fa53b98a5e5dc9230548d8be2687afeb",
-      "source": {
-        "revision": "5c19489dfab574f467a45556653ff01dac3ff421",
-        "path": "README.md",
-        "sha256": "84cae8af196a36dea2db5d0a8075c1ab7f65083e74779544b852ad3ddc83fd87",
-        "authors": [
-          "Ivan Filković"
-        ],
-        "locator": "Problem 30, Status, Theorem 1.2",
-        "prior_credit": "Ivan Filković derives this bound in Theorem 1.2 from the finite case and a discharging argument. TOPP records the estimate in its December 2026 revision."
-      },
       "reading": {
         "en": {
           "statement": "Every plane thrackle with $n\\ge5$ satisfies $m\\le\\lfloor5(n-1)/4\\rfloor$.",
@@ -35,7 +23,43 @@
           "title": "平面单交图的四分之五上界",
           "value": "此界适用于从五个顶点起的任意规模。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At n = 5 the right side is five. Natural subtraction is exact throughout the stated range.",
+        "correspondence": {
+          "conclusion": "Every plane thrackle with $n\\ge5$ satisfies $m\\le\\lfloor5(n-1)/4\\rfloor$.",
+          "correspondence": "The proof must pass from a finite exclusion to a uniform inequality for unrestricted plane thrackles.",
+          "definitions": "The endpoints are ordered by label and their ordered pairs are unique. Injectivity on the closed interval makes unique parameter pairs equivalent to unique common points. Tangent vectors are nonzero and never proportional at a meeting. Only the interval is drawn. Smooth continuation beyond its endpoints imposes no global incidence conditions.",
+          "hypotheses": "Draw a finite simple graph with $n$ distinct vertices and $m$ edges in the real plane. Edges are regular smooth simple arcs avoiding vertices in their interiors. Each pair meets exactly once, with distinct tangent lines, including at shared endpoints.",
+          "reviewer": "site-review-OAy-eHouz2-t7kGAcK0YwjXgfn8rMi0ztE6h7MPwR3k",
+          "scope": "For integral edge counts the floor bound is equivalent to 4m ≤ 5(n−1). No connectedness, two-coloring or straightness condition enters this target. It records the bound printed by TOPP without making a priority claim about later improvements. Coercing the top extended natural into WithTop gives smoothness at every finite order. See Mathlib, ContDiff/FTaylorSeries.lean, lines 118–120. Continue each regular arc slightly past its endpoints in local coordinates. Multiply its ambient coordinates by a smooth cutoff equal to one near the closed interval and supported inside the extension. Extending by zero then gives a smooth map on the real line with the same drawing and tangents.",
+          "source_statement": "Every plane thrackle with $n\\ge5$ satisfies $m\\le\\lfloor5(n-1)/4\\rfloor$."
+        },
+        "dependencies": "Finite types, real arithmetic, smoothness and derivatives of curves in real product spaces.",
+        "domains": "Finite indices for vertices and edges, real parameters in the closed unit interval, real coordinate pairs in the plane.",
+        "evidence": {
+          "audit_sha256": "34364ab19f14221fd2ffd9e5fb03fd3c4cd4b3f86326295c906da03afe8a3b2c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d02732e1b7c7ab133712e3633624ea94cb1df07b6dab8096b2e4500747f2d918"
+        },
+        "nonvacuity": "Place any finite set of distinct points on a line and take no edges. A single segment also works when there are at least two vertices. Three noncollinear vertices joined as a triangle attain equality in Conway’s inequality.",
+        "preparer": "site-publication-5c19489dfab574f467a45556653ff01dac3ff421",
+        "reviewer": "site-review-OAy-eHouz2-t7kGAcK0YwjXgfn8rMi0ztE6h7MPwR3k",
+        "source_sha256": "84cae8af196a36dea2db5d0a8075c1ab7f65083e74779544b852ad3ddc83fd87",
+        "target_digest": "77138020a869e299d434004a734af810fa53b98a5e5dc9230548d8be2687afeb"
+      },
+      "source": {
+        "authors": [
+          "Ivan Filković"
+        ],
+        "locator": "Problem 30, Status, Theorem 1.2",
+        "path": "README.md",
+        "prior_credit": "Ivan Filković derives this bound in Theorem 1.2 from the finite case and a discharging argument. TOPP records the estimate in its December 2026 revision.",
+        "revision": "5c19489dfab574f467a45556653ff01dac3ff421",
+        "sha256": "84cae8af196a36dea2db5d0a8075c1ab7f65083e74779544b852ad3ddc83fd87"
+      },
+      "state": "ready",
+      "target_digest": "77138020a869e299d434004a734af810fa53b98a5e5dc9230548d8be2687afeb"
     }
   }
 }
