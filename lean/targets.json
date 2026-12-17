@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-082230-1776-PlaneThrackleFiveQuartersBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "77138020a869e299d434004a734af810fa53b98a5e5dc9230548d8be2687afeb",
+      "source": {
+        "revision": "5c19489dfab574f467a45556653ff01dac3ff421",
+        "path": "README.md",
+        "sha256": "84cae8af196a36dea2db5d0a8075c1ab7f65083e74779544b852ad3ddc83fd87",
+        "authors": [
+          "Ivan Filković"
+        ],
+        "locator": "Problem 30, Status, Theorem 1.2",
+        "prior_credit": "Ivan Filković derives this bound in Theorem 1.2 from the finite case and a discharging argument. TOPP records the estimate in its December 2026 revision."
+      },
+      "reading": {
+        "en": {
+          "statement": "Every plane thrackle with $n\\ge5$ satisfies $m\\le\\lfloor5(n-1)/4\\rfloor$.",
+          "title": "A five-quarters bound for plane thrackles",
+          "value": "The estimate applies to arbitrary orders starting at five."
+        },
+        "zh": {
+          "statement": "若平面单交图有 $n\\ge5$ 个顶点，则 $m\\le\\lfloor5(n-1)/4\\rfloor$。",
+          "title": "平面单交图的四分之五上界",
+          "value": "此界适用于从五个顶点起的任意规模。"
+        }
+      }
+    }
+  }
 }
