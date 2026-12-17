@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "五点时给出五条边，四点不在该条范围内，不能直接代入。",
+      "clause": "threshold",
+      "conclusion": "边数四倍不超过五倍的顶点数减一之差，与整数取整上界等价。",
+      "definitions": "用整数乘四去除向下取整，右边括号只涉及顶点数减去一。 本条依据为 5 ≤ n。",
+      "dependencies": "有限排除只用于放电证明的输入，不能单凭其范围推出任意大阶结论。",
+      "hypotheses": "正则简单弧的唯一相交包括端点，没有附加二分性或直线性。",
+      "nonvacuity": "五个顶点仅连一条非退化线段，其余点在线段外，前提可以实现。",
+      "quantifiers": "对任意至少五个顶点的图以及任意符合条件的边参数族成立。",
+      "scope_and_credit": "对应定理一之二第一部分，保留原文门槛并与二分版本分列。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "五点时给出五条边，四点不在该条范围内，不能直接代入。",
+      "clause": "floor",
+      "conclusion": "边数四倍不超过五倍的顶点数减一之差，与整数取整上界等价。",
+      "definitions": "用整数乘四去除向下取整，右边括号只涉及顶点数减去一。 本条依据为 4 * m ≤ 5 * (n - 1)。",
+      "dependencies": "有限排除只用于放电证明的输入，不能单凭其范围推出任意大阶结论。",
+      "hypotheses": "正则简单弧的唯一相交包括端点，没有附加二分性或直线性。",
+      "nonvacuity": "五个顶点仅连一条非退化线段，其余点在线段外，前提可以实现。",
+      "quantifiers": "对任意至少五个顶点的图以及任意符合条件的边参数族成立。",
+      "scope_and_credit": "对应定理一之二第一部分，保留原文门槛并与二分版本分列。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d02732e1b7c7ab133712e3633624ea94cb1df07b6dab8096b2e4500747f2d918",
+  "repository": "lean4human/L4H-20261217-082230-1776-PlaneThrackleFiveQuartersBound",
+  "reviewer_operation": "site-review-OAy-eHouz2-t7kGAcK0YwjXgfn8rMi0ztE6h7MPwR3k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "对任意至少五个顶点的图以及任意符合条件的边参数族成立。用整数乘四去除向下取整，右边括号只涉及顶点数减去一。正则简单弧的唯一相交包括端点，没有附加二分性或直线性。边数四倍不超过五倍的顶点数减一之差，与整数取整上界等价。五点时给出五条边，四点不在该条范围内，不能直接代入。五个顶点仅连一条非退化线段，其余点在线段外，前提可以实现。有限排除只用于放电证明的输入，不能单凭其范围推出任意大阶结论。对应定理一之二第一部分，保留原文门槛并与二分版本分列。第2页定理1.2第一部分从五点开始。边数为整数，乘四后与原取整不等式等价，五点时至多五边。",
+  "source_digest": "84cae8af196a36dea2db5d0a8075c1ab7f65083e74779544b852ad3ddc83fd87",
+  "target_id": "proposition"
+}

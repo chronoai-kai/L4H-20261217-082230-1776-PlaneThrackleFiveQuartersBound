@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "n \\ge 5",
+      "id": "threshold",
+      "lean_fragment": "5 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "5(n-1)/4",
+      "id": "floor",
+      "lean_fragment": "4 * m ≤ 5 * (n - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-5c19489dfab574f467a45556653ff01dac3ff421",
+  "reading": {
+    "en": {
+      "contribution": "The estimate applies to arbitrary orders starting at five.",
+      "credit": "Ivan Filković derives this bound in Theorem 1.2 from the finite case and a discharging argument. TOPP records the estimate in its December 2026 revision.",
+      "motivation": "The proof must pass from a finite exclusion to a uniform inequality for unrestricted plane thrackles.",
+      "statement": "Every plane thrackle with $n\\ge5$ satisfies $m\\le\\lfloor5(n-1)/4\\rfloor$.",
+      "title": "A five-quarters bound for plane thrackles"
+    },
+    "zh": {
+      "contribution": "此界适用于从五个顶点起的任意规模。",
+      "credit": "Ivan Filković 在定理 1.2 中从有限情形和放电论证推出此界。TOPP 在 2026 年 12 月修订时列出这一估计。",
+      "motivation": "从有限个排除结果推出一般平面单交图的统一不等式，还需要独立的论证。",
+      "statement": "若平面单交图有 $n\\ge5$ 个顶点，则 $m\\le\\lfloor5(n-1)/4\\rfloor$。",
+      "title": "平面单交图的四分之五上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-082230-1776-PlaneThrackleFiveQuartersBound",
+  "review_scope": {
+    "boundary_cases": "At n = 5 the right side is five. Natural subtraction is exact throughout the stated range.",
+    "correspondence": {
+      "conclusion": "Every plane thrackle with $n\\ge5$ satisfies $m\\le\\lfloor5(n-1)/4\\rfloor$.",
+      "correspondence": "The proof must pass from a finite exclusion to a uniform inequality for unrestricted plane thrackles.",
+      "definitions": "The endpoints are ordered by label and their ordered pairs are unique. Injectivity on the closed interval makes unique parameter pairs equivalent to unique common points. Tangent vectors are nonzero and never proportional at a meeting. Only the interval is drawn. Smooth continuation beyond its endpoints imposes no global incidence conditions.",
+      "hypotheses": "Draw a finite simple graph with $n$ distinct vertices and $m$ edges in the real plane. Edges are regular smooth simple arcs avoiding vertices in their interiors. Each pair meets exactly once, with distinct tangent lines, including at shared endpoints.",
+      "reviewer": "site-review-OAy-eHouz2-t7kGAcK0YwjXgfn8rMi0ztE6h7MPwR3k",
+      "scope": "For integral edge counts the floor bound is equivalent to 4m ≤ 5(n−1). No connectedness, two-coloring or straightness condition enters this target. It records the bound printed by TOPP without making a priority claim about later improvements. Coercing the top extended natural into WithTop gives smoothness at every finite order. See Mathlib, ContDiff/FTaylorSeries.lean, lines 118–120. Continue each regular arc slightly past its endpoints in local coordinates. Multiply its ambient coordinates by a smooth cutoff equal to one near the closed interval and supported inside the extension. Extending by zero then gives a smooth map on the real line with the same drawing and tangents.",
+      "source_statement": "Every plane thrackle with $n\\ge5$ satisfies $m\\le\\lfloor5(n-1)/4\\rfloor$."
+    },
+    "dependencies": "Finite types, real arithmetic, smoothness and derivatives of curves in real product spaces.",
+    "domains": "Finite indices for vertices and edges, real parameters in the closed unit interval, real coordinate pairs in the plane.",
+    "nonvacuity": "Place any finite set of distinct points on a line and take no edges. A single segment also works when there are at least two vertices. Three noncollinear vertices joined as a triangle attain equality in Conway’s inequality.",
+    "preparer": "site-publication-5c19489dfab574f467a45556653ff01dac3ff421",
+    "reviewer": "site-review-OAy-eHouz2-t7kGAcK0YwjXgfn8rMi0ztE6h7MPwR3k",
+    "source_sha256": "84cae8af196a36dea2db5d0a8075c1ab7f65083e74779544b852ad3ddc83fd87",
+    "target_digest": "77138020a869e299d434004a734af810fa53b98a5e5dc9230548d8be2687afeb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ivan Filković"
+    ],
+    "locator": "Problem 30, Status, Theorem 1.2",
+    "path": "README.md",
+    "prior_credit": "Ivan Filković derives this bound in Theorem 1.2 from the finite case and a discharging argument. TOPP records the estimate in its December 2026 revision.",
+    "revision": "5c19489dfab574f467a45556653ff01dac3ff421",
+    "sha256": "84cae8af196a36dea2db5d0a8075c1ab7f65083e74779544b852ad3ddc83fd87"
+  },
+  "source_digest": "84cae8af196a36dea2db5d0a8075c1ab7f65083e74779544b852ad3ddc83fd87",
+  "sources": {
+    "README.md": {
+      "sha256": "84cae8af196a36dea2db5d0a8075c1ab7f65083e74779544b852ad3ddc83fd87"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Calculus.ContDiff.Basic\nimport Mathlib.Analysis.Calculus.Deriv.Basic\n\nabbrev P30 := ℝ × ℝ\n\ndef drawing30 {n m : ℕ} (p : Fin n → P30) (a b : Fin m → Fin n)\n    (c : Fin m → ℝ → P30) : Prop :=\n  Function.Injective p ∧ (∀ i, a i < b i) ∧\n  Function.Injective (fun i => (a i, b i)) ∧\n  (∀ i, c i 0 = p (a i) ∧ c i 1 = p (b i) ∧\n    ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (c i) ∧ Set.InjOn (c i) (Set.Icc 0 1) ∧\n    (∀ t ∈ Set.Icc (0 : ℝ) 1, deriv (c i) t ≠ 0) ∧\n    ∀ t ∈ Set.Ioo (0 : ℝ) 1, ∀ v, c i t ≠ p v) ∧\n  ∀ i j, i ≠ j →\n    (∃! z : ℝ × ℝ, z.1 ∈ Set.Icc (0 : ℝ) 1 ∧ z.2 ∈ Set.Icc (0 : ℝ) 1 ∧\n      c i z.1 = c j z.2) ∧\n    ∀ t ∈ Set.Icc (0 : ℝ) 1, ∀ u ∈ Set.Icc (0 : ℝ) 1, c i t = c j u →\n      ∀ r : ℝ, deriv (c i) t ≠ r • deriv (c j) u\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ) (p : Fin n → P30) (a b : Fin m → Fin n) (c : Fin m → ℝ → P30),\n    drawing30 p a b c → 5 ≤ n → 4 * m ≤ 5 * (n - 1)",
+    "state": "preparing",
+    "target_digest": "77138020a869e299d434004a734af810fa53b98a5e5dc9230548d8be2687afeb"
+  },
+  "target_id": "proposition"
+}
