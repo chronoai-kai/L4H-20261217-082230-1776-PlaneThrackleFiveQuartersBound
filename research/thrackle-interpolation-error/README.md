@@ -36,3 +36,28 @@ remain separate proof obligations.
 Compile Target.lean first, then check LineWitnesses.lean in the pinned
 Lean 4.35.0 environment with trust level zero and warnings as errors.
 The original formalization is shared under CC BY 4.0.
+
+## The polynomial in the movable knot coordinates
+
+Hold the three anchor points fixed. Assign a distinct knot index to
+each movable endpoint. The supporting-line direction is the movable
+endpoint minus its anchor. Substituting the six knot coordinates into
+the determinant polynomial therefore gives the supporting-line
+determinant.
+
+When the anchors do not all coincide, the earlier direction witness
+supplies a nonzero evaluation. Assign the three endpoints by adding
+the witnessed directions to the anchors. Distinct knot indices let us
+extend these assignments to the entire knot family. If all three anchors
+coincide, the polynomial is identically zero and the pairwise conditions
+are required for those lines.
+
+Lean checks the evaluation identity, the nonzero evaluation and the
+common-anchor identity in KnotConcurrency.lean. The nonzero evaluation
+supplies the hypothesis for the density argument in the discussion.
+Encoding the other geometric constraints and applying them to the
+entire drawing remain open in this draft. [Polynomial density argument](https://github.com/lean4human/L4H-20261217-082230-1776-PlaneThrackleFiveQuartersBound/pull/4#issuecomment-7858237276)
+
+Compile Target.lean and LineWitnesses.lean before checking
+KnotConcurrency.lean with trust level zero and warnings as errors.
+The original additions are shared under CC BY 4.0.

@@ -6,11 +6,11 @@ namespace ThrackleGeneralPosition
 
 abbrev Point := ℝ × ℝ
 
-def cross (u v : Point) : ℝ := u.1 * v.2 - u.2 * v.1
+def cross {R : Type*} [CommRing R] (u v : R × R) : R := u.1 * v.2 - u.2 * v.1
 
 def rotate (u : Point) : Point := (-u.2, u.1)
 
-def concurrentDet (a b c u v w : Point) : ℝ :=
+def concurrentDet {R : Type*} [CommRing R] (a b c u v w : R × R) : R :=
   cross u v * cross w (b - c) +
     cross v w * cross u (b - a)
 
