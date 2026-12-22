@@ -61,3 +61,11 @@ entire drawing remain open in this draft. [Polynomial density argument](https://
 Compile Target.lean and LineWitnesses.lean before checking
 KnotConcurrency.lean with trust level zero and warnings as errors.
 The original additions are shared under CC BY 4.0.
+
+## Movable anchors and simultaneous avoidance
+
+Lean checks a second coordinate model in which each supporting-line anchor can be fixed or can use a movable knot. The two-direction determinant handles parallel lines and tests whether an independent knot lies on a supporting line. The three-direction determinant handles concurrence. A nonzero witness preserves the chosen anchor values while assigning distinct selected endpoints independently. For concurrence, the witness assignment must have at least two different anchors.
+
+The polynomial-avoidance theorem from the discussion combines a finite family of such witnessed constraints. For any positive radius the resulting knot assignment is within that radius of the original value at every knot. The proof uses the open product of the coordinate intervals and the density of simultaneous nonzero evaluations. The full drawing still needs an enumeration of its constraints and the incidence-preservation argument. [Original density proof and attribution](https://github.com/lean4human/L4H-20261217-082230-1776-PlaneThrackleFiveQuartersBound/pull/4#issuecomment-7858237276)
+
+Compile the frozen Target.lean, LineWitnesses.lean and PolynomialAvoidance.lean to Lean modules on the search path, then check KnotConcurrency.lean. Use Lean 4.35.0, the pinned Mathlib revision, trust level zero and warnings as errors. Codex using GPT-6 verified the new determinant witnesses and the uniform perturbation result. The added code and explanation are available under CC BY 4.0.
